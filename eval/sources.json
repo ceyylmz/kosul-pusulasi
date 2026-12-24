@@ -7,42 +7,64 @@
       "title": "Netflix Terms of Use",
       "path": "Netflix/Terms of Service.md",
       "docType": "subscription",
-      "sha256": "db58fbd075677bae306952fb588e2c7574ab4a3aa913c8a51316505ce2fcfaf0"
+      "sha256": "db58fbd075677bae306952fb588e2c7574ab4a3aa913c8a51316505ce2fcfaf0",
+      "set": "gelistirme"
     },
     {
       "id": "signal-tos",
       "title": "Signal Terms of Service",
       "path": "Signal/Terms of Service.md",
       "docType": "terms",
-      "sha256": "7d679a259818ab7a5f6b21d273d9142f9493153a9dc8d8dc8729df41d7718a7a"
+      "sha256": "7d679a259818ab7a5f6b21d273d9142f9493153a9dc8d8dc8729df41d7718a7a",
+      "set": "gelistirme"
     },
     {
       "id": "bluesky-tos",
       "title": "Bluesky Terms of Service",
       "path": "Bluesky/Terms of Service.md",
       "docType": "terms",
-      "sha256": "52fbe3ae6835f0f3cc94c2b533cc60d002571a5bb97849b4bef38b35a80e8cae"
+      "sha256": "52fbe3ae6835f0f3cc94c2b533cc60d002571a5bb97849b4bef38b35a80e8cae",
+      "set": "gelistirme"
     },
     {
       "id": "pinterest-tos",
       "title": "Pinterest Terms of Service",
       "path": "Pinterest/Terms of Service.md",
       "docType": "terms",
-      "sha256": "267e5b0e1d76fa81ae8388c1779c05e495a69cd1615226005e34f1f26f1a5151"
+      "sha256": "267e5b0e1d76fa81ae8388c1779c05e495a69cd1615226005e34f1f26f1a5151",
+      "set": "gelistirme"
     },
     {
       "id": "github-tos",
       "title": "GitHub Terms of Service",
       "path": "GitHub/Terms of Service.md",
       "docType": "terms",
-      "sha256": "14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f"
+      "sha256": "14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f",
+      "set": "gelistirme"
     },
     {
       "id": "bluesky-privacy",
       "title": "Bluesky Privacy Policy",
       "path": "Bluesky/Privacy Policy.md",
       "docType": "privacy",
-      "sha256": "315a30f6805d7b6ce18a35ab4b034061d70ddbd687b3ebdaaa97969e89dc004e"
+      "sha256": "315a30f6805d7b6ce18a35ab4b034061d70ddbd687b3ebdaaa97969e89dc004e",
+      "set": "gelistirme"
+    },
+    {
+      "id": "substack-tos",
+      "title": "Substack Terms of Use",
+      "path": "Substack/Terms of Service.md",
+      "docType": "subscription",
+      "set": "ayrilmis",
+      "sha256": "59acf6cf5edf27c9c348247251997508b1b7bb3249bdbe0afa8227f1eb82182e"
+    },
+    {
+      "id": "duckduckgo-privacy",
+      "title": "DuckDuckGo Privacy Policy",
+      "path": "DuckDuckGo/Privacy Policy.md",
+      "docType": "privacy",
+      "set": "ayrilmis",
+      "sha256": "2aaa5ab0abf9ce44d2a0a7c8babb85309326aa29c08d2f49ed7b1e7ffff41fb1"
     }
   ]
 }

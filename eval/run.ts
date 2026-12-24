@@ -19,6 +19,7 @@ const pct = (a: number, b: number) => (b ? `%${Math.round((100 * a) / b)}` : '�
 const row = (name: string, t: Tally) => `| ${name} | ${t.tp} | ${t.fn} | ${t.fp} | ${pct(t.tp, t.tp + t.fp)} | ${pct(t.tp, t.tp + t.fn)} |`;
 const short = (s: string) => { const w = s.replace(/\|/g, '/').split(/\s+/); return w.slice(0, 9).join(' ') + (w.length > 9 ? ' …' : ''); };
 
+const bySet = { gelistirme: zero(), ayrilmis: zero() };
 const total = zero(), presence = zero(), verifiedOnly = zero();
 const perDoc: string[] = [], details: string[] = [];
 const perCat = new Map<CategoryId, Tally>(CATEGORY_IDS.map((c) => [c, zero()]));
@@ -42,6 +43,7 @@ for (const d of sources.docs) {
   const t = { tp: j.caught.length, fp: j.false.length, fn: j.missed.length };
   const add = (a: Tally, b: Tally) => { a.tp += b.tp; a.fp += b.fp; a.fn += b.fn; };
   add(total, t);
+  add(bySet[d.set], t);
   add(verifiedOnly, { tp: v.caught.length, fp: v.false.length, fn: v.missed.length });
   for (const g of j.caught) perCat.get(g.category)!.tp++;
   for (const g of j.missed) perCat.get(g.category)!.fn++;
@@ -51,7 +53,7 @@ for (const d of sources.docs) {
   for (const c of CATEGORY_IDS) { if (must.has(c)) got.has(c) ? presence.tp++ : presence.fn++; else if (got.has(c) && !any.has(c)) presence.fp++; }
 
   const s = rep.score ? (rep.score.low === rep.score.high ? `${rep.score.low}` : `${rep.score.low}–${rep.score.high}`) : 'verilmedi';
-  perDoc.push(row(d.title, t) + ` ${s} |`);
+  perDoc.push(row(d.title + (d.set === 'ayrilmis' ? ' †' : ''), t) + ` ${s} |`);
   details.push(`### ${d.title}\n`,
     `**Yakalanan (${t.tp}):** ${j.caught.map((g) => `${byId(g.category).label} (“${short(g.key)}”)`).join('; ') || '–'}\n`,
     `**Kaçırılan (${t.fn}):** ${j.missed.map((g) => `${byId(g.category).label} (“${short(g.key)}”)`).join('; ') || '–'}\n`,
@@ -64,7 +66,7 @@ const md = [
   `# Eval sonucu: ${useLlm ? `LLM (${LLM_MODEL})` : 'yerel kural katmanı'}`, '',
   `Bu dosyayı \`npm run eval${useLlm ? ' -- --llm' : ''}\` üretir. Elle düzenlemeyin.`, '',
   head('Metin') + ' Puan |', '|---|--:|--:|--:|--:|--:|--:|', ...perDoc, row('**Toplam**', total) + ' |', '',
-  head('Ölçüm'), '|---|--:|--:|--:|--:|--:|', row('Paragraf düzeyi, tüm bulgular', total), row('Paragraf düzeyi, yalnız “doğrulandı”', verifiedOnly), row('Belge düzeyi (risk türü var mı?)', presence), '',
+  head('Ölçüm'), '|---|--:|--:|--:|--:|--:|', row('**Ayrılmış metinler †** (kurallar bunları hiç görmedi)', bySet.ayrilmis), row('Geliştirme metinleri (kurallar bunlara göre düzeltildi)', bySet.gelistirme), row('Hepsi, tüm bulgular', total), row('Hepsi, yalnız “doğrulandı”', verifiedOnly), row('Belge düzeyi (risk türü var mı?)', presence), '',
   head('Risk türü'), '|---|--:|--:|--:|--:|--:|', ...CATEGORY_IDS.map((c) => row(byId(c).label, perCat.get(c)!)), '',
   '## Madde madde', '', ...details,
 ].join('\n');

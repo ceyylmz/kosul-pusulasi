@@ -10,27 +10,31 @@ Bu dosyayı `npm run eval` üretir. Elle düzenlemeyin.
 | Pinterest Terms of Service | 14 | 2 | 0 | %100 | %88 | 48–79 |
 | GitHub Terms of Service | 23 | 1 | 0 | %100 | %96 | 20–88 |
 | Bluesky Privacy Policy | 18 | 1 | 1 | %95 | %95 | 0–46 |
-| **Toplam** | 82 | 4 | 2 | %98 | %95 | |
+| Substack Terms of Use † | 12 | 9 | 1 | %92 | %57 | 48–82 |
+| DuckDuckGo Privacy Policy † | 0 | 1 | 2 | %0 | %0 | 0–36 |
+| **Toplam** | 94 | 14 | 5 | %95 | %87 | |
 
 | Ölçüm | Yakalanan | Kaçırılan | Yanlış alarm | Kesinlik | Duyarlılık |
 |---|--:|--:|--:|--:|--:|
-| Paragraf düzeyi, tüm bulgular | 82 | 4 | 2 | %98 | %95 |
-| Paragraf düzeyi, yalnız “doğrulandı” | 21 | 65 | 0 | %100 | %24 |
-| Belge düzeyi (risk türü var mı?) | 33 | 1 | 0 | %100 | %97 |
+| **Ayrılmış metinler †** (kurallar bunları hiç görmedi) | 12 | 10 | 3 | %80 | %55 |
+| Geliştirme metinleri (kurallar bunlara göre düzeltildi) | 82 | 4 | 2 | %98 | %95 |
+| Hepsi, tüm bulgular | 94 | 14 | 5 | %95 | %87 |
+| Hepsi, yalnız “doğrulandı” | 24 | 84 | 0 | %100 | %22 |
+| Belge düzeyi (risk türü var mı?) | 40 | 4 | 0 | %100 | %91 |
 
 | Risk türü | Yakalanan | Kaçırılan | Yanlış alarm | Kesinlik | Duyarlılık |
 |---|--:|--:|--:|--:|--:|
 | Otomatik yenileme | 1 | 0 | 0 | %100 | %100 |
-| İade yok | 3 | 0 | 0 | %100 | %100 |
-| Fiyat değişikliği | 2 | 0 | 0 | %100 | %100 |
-| Tek taraflı değişiklik | 8 | 1 | 0 | %100 | %89 |
-| Tahkim / toplu dava yasağı | 5 | 0 | 0 | %100 | %100 |
-| Sorumluluk sınırı | 16 | 0 | 0 | %100 | %100 |
-| Şirketi tazmin etme | 3 | 1 | 0 | %100 | %75 |
-| Hesabı kapatma | 14 | 0 | 0 | %100 | %100 |
-| İçerik lisansı | 8 | 1 | 1 | %89 | %89 |
-| Verinin üçüncü taraflarla paylaşımı | 12 | 1 | 0 | %100 | %92 |
-| Reklam ve izleme | 7 | 0 | 1 | %88 | %100 |
+| İade yok | 3 | 1 | 0 | %100 | %75 |
+| Fiyat değişikliği | 3 | 0 | 0 | %100 | %100 |
+| Tek taraflı değişiklik | 9 | 4 | 0 | %100 | %69 |
+| Tahkim / toplu dava yasağı | 6 | 0 | 0 | %100 | %100 |
+| Sorumluluk sınırı | 18 | 3 | 0 | %100 | %86 |
+| Şirketi tazmin etme | 4 | 1 | 0 | %100 | %80 |
+| Hesabı kapatma | 17 | 1 | 1 | %94 | %94 |
+| İçerik lisansı | 11 | 1 | 1 | %92 | %92 |
+| Verinin üçüncü taraflarla paylaşımı | 12 | 3 | 1 | %92 | %80 |
+| Reklam ve izleme | 7 | 0 | 2 | %78 | %100 |
 | Yapay zekâ eğitimi | 3 | 0 | 0 | %100 | %100 |
 
 ## Madde madde
@@ -82,4 +86,20 @@ Bu dosyayı `npm run eval` üretir. Elle düzenlemeyin.
 **Kaçırılan (1):** Verinin üçüncü taraflarla paylaşımı (“parent or subsidiary companies”)
 
 **Yanlış alarm (1):** Reklam ve izleme (“No Targeted Advertising Sales.”)
+
+### Substack Terms of Use
+
+**Yakalanan (12):** İçerik lisansı (“hereby grant Substack a license”); İçerik lisansı (“as well as a license to display”); İçerik lisansı (“licenses you grant are royalty-free”); Hesabı kapatma (“terminate the accounts of repeat alleged”); Hesabı kapatma (“suspend or terminate the account responsible”); Hesabı kapatma (“free to terminate (or suspend access to)”); Sorumluluk sınırı (“liability in connection with any content moderation”); Sorumluluk sınırı (“not be responsible or liable for any loss”); Şirketi tazmin etme (“agree to indemnify and hold Substack”); Fiyat değişikliği (“may change the prices at their sole discretion”); Tek taraflı değişiklik (“We reserve the right to change the Terms”); Tahkim / toplu dava yasağı (“finally settled by arbitration”)
+
+**Kaçırılan (9):** Hesabı kapatma (“result in immediate termination of your account”); Sorumluluk sınırı (“aren’t liable for any errors”); Sorumluluk sınırı (“under no legal theory shall Substack”); Sorumluluk sınırı (“Any amount, in the aggregate, in excess”); İade yok (“refunds are generally made only at the Creator’s discretion”); Tek taraflı değişiklik (“you agree to all of the changes”); Tek taraflı değişiklik (“reserves the right to amend, modify, or terminate”); Verinin üçüncü taraflarla paylaşımı (“Privacy Notice applies to all support chat data”); Verinin üçüncü taraflarla paylaşımı (“privacy policy applies to all support chat data”)
+
+**Yanlış alarm (1):** Hesabı kapatma (“You agree that some of the obligations in these …”)
+
+### DuckDuckGo Privacy Policy
+
+**Yakalanan (0):** –
+
+**Kaçırılan (1):** Tek taraflı değişiklik (“notify you of changes by posting”)
+
+**Yanlış alarm (2):** Verinin üçüncü taraflarla paylaşımı (“In order for our product to function (for example, …”); Reklam ve izleme (“We offer a variety of settings that use anonymous …”)
 

@@ -168,3 +168,49 @@ tracking_ads | personal information to provide you with marketing
 ? tracking_ads | we collect certain information automatically
 ? tracking_ads | If you receive a marketing email
 ? liability_limit | We are not responsible for the content, security
+
+[substack-tos]
+content_license | hereby grant Substack a license
+content_license | as well as a license to display
+content_license | licenses you grant are royalty-free
+? content_license | you grant us certain rights in your Posts
+termination | terminate the accounts of repeat alleged
+termination | suspend or terminate the account responsible
+termination | free to terminate (or suspend access to)
+termination | result in immediate termination of your account
+? termination | cancel a Substack account name
+? termination | remove any content from Substack at any time
+? termination | suspend or discontinue any part
+? termination | may result in restrictions on your account
+liability_limit | liability in connection with any content moderation
+liability_limit | aren’t liable for any errors
+liability_limit | not be responsible or liable for any loss
+liability_limit | under no legal theory shall Substack
+liability_limit | Any amount, in the aggregate, in excess
+? liability_limit | assumes no responsibility for
+? liability_limit | Any indirect, special, incidental
+? liability_limit | we will not be responsible for the accuracy
+? liability_limit | can’t and won’t be responsible
+? indemnity | release and hold us harmless
+indemnity | agree to indemnify and hold Substack
+? indemnity | obligation you have to pay us or indemnify
+price_change | may change the prices at their sole discretion
+no_refund | refunds are generally made only at the Creator’s discretion
+unilateral_change | We reserve the right to change the Terms
+unilateral_change | you agree to all of the changes
+unilateral_change | reserves the right to amend, modify, or terminate
+? unilateral_change | products and services may change over time
+? unilateral_change | Refund Policy as may be updated
+arbitration | finally settled by arbitration
+data_sharing | Privacy Notice applies to all support chat data
+data_sharing | privacy policy applies to all support chat data
+? data_sharing | require a Political Creator to disclose
+? data_sharing | facilitated by third-party service providers
+
+[duckduckgo-privacy]
+unilateral_change | notify you of changes by posting
+? unilateral_change | post a notice on this page
+? data_sharing | only disclose the very limited personal information
+? data_sharing | accessible to the software-as-a-service providers
+? data_sharing | may transfer this limited personal information
+? tracking_ads | managed by Microsoft's ad network

@@ -4,7 +4,7 @@ import { CATEGORY_IDS } from '../src/core/taxonomy.ts';
 import { normalize } from '../src/core/normalize.ts';
 
 export interface Gold { category: CategoryId; blockId: number; optional: boolean; key: string }
-export interface Doc { id: string; title: string; path: string; docType: Capture['docType'] }
+export interface Doc { id: string; title: string; path: string; docType: Capture['docType']; set: 'gelistirme' | 'ayrilmis' }
 
 export const sources = JSON.parse(readFileSync('eval/sources.json', 'utf8')) as { repo: string; commit: string; docs: Doc[] };
 
