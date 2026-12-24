@@ -27,7 +27,13 @@ const perCat = new Map<CategoryId, Tally>(CATEGORY_IDS.map((c) => [c, zero()]));
 for (const d of sources.docs) {
   const cap = loadCapture(d);
   const gold = loadGold(cap, d.id);
+  if (llm) console.error(`${d.title} inceleniyor…`);
   const rep = await analyze(cap, llm ? { llm } : {});
+  if (rep.coverage < 1) {
+    // Eksik okunan metni "kaçırıldı" saymak sonucu bozar; yarım sonuç yazma.
+    console.error(`DURDU: model ${d.title} metninin yalnızca %${Math.round(rep.coverage * 100)} kadarını okudu. ${rep.limits.join(' ')}`);
+    process.exit(1);
+  }
   // Birim: (kategori, paragraf). Aynı paragraftaki tekrarlar tek sayılır.
   const uniq = (fs: Finding[]) => new Map(fs.map((f) => [`${f.category}#${f.blockId}`, f]));
   const judge = (fs: Finding[]) => {

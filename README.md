@@ -13,7 +13,7 @@ Demo videosu: [docs/demo.mp4](docs/demo.mp4) (68 sn). Videodaki siteler kurgusal
 | Parça | Durum |
 |---|---|
 | Uzantı, gerçek Chromium ve gerçek yan panelde | Çalıştırıldı (`npm run test:extension`) |
-| Birim ve prompt injection testleri (37) | Geçti |
+| Birim ve prompt injection testleri (39) | Geçti |
 | Eval, yerel kural katmanı, 8 gerçek metin | Çalıştırıldı: [eval/results-local.md](eval/results-local.md) |
 | Eval, gerçek bir LLM ile | **Çalıştırılmadı.** Geliştirme ortamında API anahtarı yoktu. Komut hazır: `npm run eval -- --llm` |
 | Prompt injection, gerçek bir LLM ile | **Çalıştırılmadı.** Testler, saldırgana tamamen uyan sahte bir model kullanır |
@@ -160,6 +160,15 @@ npm run eval                     # yerel kural eval'i
 LLM_BASE_URL=... LLM_MODEL=... LLM_API_KEY=... npm run eval -- --llm
 npm run demo                     # Cypress senaryosu, video: cypress/videos/
 npm run test:extension           # gerçek uzantı; Linux, Xvfb, python-xlib, CHROMIUM_PATH ister
+```
+
+Gemini örneği (PowerShell). Eval 21 istek yapar; dakika sınırına takılırsa bekleyip yeniden dener:
+
+```powershell
+$env:LLM_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"
+$env:LLM_MODEL="gemini-3.8-flash"
+$env:LLM_API_KEY="anahtarınız"
+npm run eval -- --llm
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) her push'ta testleri koşar, Cypress videosunu kaydeder, 90 saniyeyi aşmadığını denetler ve `cypress-demo` adıyla yükler.

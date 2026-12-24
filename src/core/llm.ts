@@ -20,12 +20,16 @@ export const headers = (s: LlmSettings) => ({
   ...(s.apiKey ? { Authorization: `Bearer ${s.apiKey}` } : {}),
 });
 
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Ücretsiz katmanlardaki dakika sınırı için: 429/503'te artan aralıklarla bekler. */
+const BACKOFF = [5_000, 20_000, 45_000];
+
 /** OpenAI uyumlu istemci. Analiz çağrısında araç (tool) tanımı yoktur: model yalnızca JSON üretebilir. */
-export function openAiCompatible(s: LlmSettings, fetchFn: typeof fetch = fetch): Llm {
+export function openAiCompatible(s: LlmSettings, fetchFn: typeof fetch = fetch, sleep = wait): Llm {
   const err = checkSettings(s);
   if (err) throw new Error(err);
   return async (system, user) => {
-    const call = (response_format: unknown) => fetchFn(endpoint(s), {
+    const once = (response_format: unknown) => fetchFn(endpoint(s), {
       method: 'POST',
       headers: headers(s),
       signal: AbortSignal.timeout(120_000),
@@ -35,10 +39,21 @@ export function openAiCompatible(s: LlmSettings, fetchFn: typeof fetch = fetch):
         response_format,
       }),
     });
+    const call = async (format: unknown) => {
+      let res = await once(format);
+      for (const ms of BACKOFF) {
+        if (res.status !== 429 && res.status !== 503) break;
+        await sleep(ms);
+        res = await once(format);
+      }
+      return res;
+    };
     let res = await call({ type: 'json_schema', json_schema: { name: 'tos_findings', strict: true, schema: jsonSchema } });
     // Sağlayıcı json_schema desteklemiyorsa json_object'e düş. Şema denetimi yine bizde yapılır.
     if (res.status === 400 || res.status === 422) res = await call({ type: 'json_object' });
-    if (!res.ok) throw new Error(res.status === 401 ? 'API anahtarı reddedildi (401).' : `LLM isteği başarısız (HTTP ${res.status}).`);
+    if (res.status === 401 || res.status === 403) throw new Error(`API anahtarı reddedildi (${res.status}).`);
+    if (res.status === 429) throw new Error('Sağlayıcının kullanım sınırı doldu (429).');
+    if (!res.ok) throw new Error(`LLM isteği başarısız (HTTP ${res.status}).`);
     const data = await res.json() as { choices?: { message?: { content?: string } }[] };
     return data.choices?.[0]?.message?.content ?? '';
   };

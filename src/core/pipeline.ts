@@ -64,7 +64,7 @@ export async function analyze(cap: Capture, opts: { llm?: Llm; onProgress?: (don
           break;
         } catch (e) {
           firstError ||= e instanceof Error ? e.message : String(e);
-          if (/401/.test(firstError)) break;
+          if (/\((?:401|403|429)\)/.test(firstError)) break; // yeniden denemek işe yaramaz
         }
       }
     }
