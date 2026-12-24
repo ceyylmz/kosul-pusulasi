@@ -2,7 +2,7 @@ import type { Capture, Finding, Report, Score, Rejected } from './types.ts';
 import type { Llm } from './llm.ts';
 import { byId } from './taxonomy.ts';
 import { quarantine } from './injection.ts';
-import { runRules, TRUSTED_RULES } from './rules.ts';
+import { runRules, type RuleHit } from './rules.ts';
 import { chunk, SYSTEM, userMessage } from './prompt.ts';
 import { parseOutput } from './schema.ts';
 import { verifyLlm } from './verify.ts';
@@ -21,7 +21,8 @@ export function score(findings: Finding[]): Score {
   };
   const low = total(findings.filter((f) => f.status === 'verified'));
   const high = total(findings);
-  const band = high >= 65 ? 'yüksek' : high >= 35 ? 'orta' : 'düşük';
+  const name = (n: number) => (n >= 65 ? 'yüksek' : n >= 35 ? 'orta' : 'düşük');
+  const band = name(low) === name(high) ? name(low) : `${name(low)} ile ${name(high)} arası`;
   return { low, high, band };
 }
 
@@ -32,6 +33,8 @@ function language(text: string): 'tr' | 'en' | 'other' {
   if (n(/(?<!\p{L})(?:ve|veya|bir|bu|için|ile|olarak)(?!\p{L})/giu) / words > 0.05) return 'tr';
   return 'other';
 }
+
+const place = ({ category, blockId, start, end, quote }: RuleHit) => ({ category, blockId, start, end, quote });
 
 export async function analyze(cap: Capture, opts: { llm?: Llm; onProgress?: (done: number, total: number) => void } = {}): Promise<Report> {
   const { clean, suspicious } = quarantine(cap.blocks);
@@ -76,12 +79,11 @@ export async function analyze(cap: Capture, opts: { llm?: Llm; onProgress?: (don
       const same = findings.find((f) => f.category === h.category && f.blockId === h.blockId && f.source !== 'rule');
       if (same) { same.source = 'both'; continue; }
       if (llmCats.has(h.category)) continue;
-      findings.push({ ...h, explanation: byId(h.category).plain, status: 'uncertain', source: 'rule', reasons: ['Yerel kural buldu, model işaretlemedi.'] });
+      findings.push({ ...place(h), explanation: byId(h.category).plain, status: 'uncertain', source: 'rule', reasons: ['Yerel kural buldu, model işaretlemedi.'] });
     }
   } else {
     findings = ruleHits.map((h) => {
-      const ok = TRUSTED_RULES.has(h.category);
-      return { ...h, explanation: byId(h.category).plain, status: ok ? 'verified' : 'uncertain', source: 'rule', reasons: ok ? [] : ['Yalnızca kelime kalıbı eşleşti; cümlenin anlamı denetlenmedi.'] };
+      return { ...place(h), explanation: byId(h.category).plain, status: h.trusted ? 'verified' : 'uncertain', source: 'rule', reasons: h.trusted ? [] : ['Yalnızca kelime kalıbı eşleşti; cümlenin anlamı denetlenmedi.'] };
     });
     limits.push('Yapay zekâ kullanılmadı. Yalnızca bilinen kelime kalıpları arandı; farklı yazılmış maddeler kaçabilir.');
   }

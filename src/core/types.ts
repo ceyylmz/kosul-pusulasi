@@ -38,7 +38,8 @@ export interface Finding {
 
 export interface Rejected { category: string; quote: string; reason: string }
 
-export interface Score { low: number; high: number; band: 'düşük' | 'orta' | 'yüksek' }
+/** low: yalnız doğrulanan bulgular. high: belirsizler de doğruysa. */
+export interface Score { low: number; high: number; band: string }
 
 export interface Report {
   url: string;

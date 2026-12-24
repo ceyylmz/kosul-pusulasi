@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Koşul Pusulası",
+  "version": "0.1.0",
+  "description": "Kullanım koşullarındaki riskli maddeleri orijinal alıntısıyla gösterir. Hukuki tavsiye vermez.",
+  "minimum_chrome_version": "123",
+  "permissions": ["sidePanel", "storage", "scripting", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Koşul Pusulası", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+K" } } },
+  "side_panel": { "default_path": "panel.html" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" }
+}

@@ -4,10 +4,12 @@
   "description": "Kullanım koşulları için alıntı doğrulamalı risk raporu (Chrome uzantısı)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "eval": "node eval/run.ts",
     "eval:fetch": "node eval/fetch.ts",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "build": "node scripts/build.ts",
+    "test:extension": "node e2e/real-extension.ts"
   },
   "keywords": [],
   "author": "",

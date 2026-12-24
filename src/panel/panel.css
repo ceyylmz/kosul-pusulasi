@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f4, #14191b);
+  --sheet: light-dark(#ffffff, #1d2427);
+  --ink: light-dark(#17262b, #e6ecec);
+  --soft: light-dark(#51636a, #a3b3b8);
+  --line: light-dark(#d5dcda, #36424690);
+  --teal: light-dark(#1f5a6b, #7cc4d6);
+  --on-teal: light-dark(#ffffff, #0f1c20);
+  --ochre: light-dark(#8a5300, #f0b75a);
+  --ochre-bg: light-dark(#fdf1dc, #3a2c13);
+  --red: light-dark(#9c2f22, #ff9d8f);
+  --red-bg: light-dark(#fbe9e6, #42201b);
+  /* Çizgili dolgu bu arayüzde tek anlama gelir: "emin değiliz". */
+  --hatch: repeating-linear-gradient(135deg, var(--ochre) 0 3px, transparent 3px 7px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px; }
+header strong { font-size: 15px; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; }
+#disclaimer { position: sticky; top: 0; z-index: 1; margin: 0; padding: 8px 16px; background: var(--ink); color: var(--bg); font-size: 13px; }
+main, form { padding: 16px; }
+form { background: var(--sheet); border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+form[hidden] { display: none; }
+form p { margin: 0; color: var(--soft); }
+label { display: grid; gap: 4px; }
+label.check { display: flex; align-items: flex-start; gap: 8px; }
+input:not([type=checkbox]) { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 6px; padding: 7px 9px; width: 100%; }
+h1, h2, h3 { line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 16px; overflow-wrap: anywhere; }
+h2 { font-size: 15px; }
+h3 { font-size: 15px; }
+button { font: inherit; cursor: pointer; border-radius: 6px; padding: 6px 12px; border: 1px solid var(--teal); color: var(--teal); background: transparent; }
+button.main { background: var(--teal); color: var(--on-teal); }
+button.quiet { border-color: transparent; padding: 4px 6px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.error { color: var(--red) !important; }
+.error:empty { display: none; }
+.meta { color: var(--soft); margin: 2px 0 14px; font-size: 13px; }
+
+.score { margin: 0 0 16px; }
+.score .num { font-size: 34px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.score .num small { font-size: 14px; font-weight: 400; color: var(--soft); }
+.track { height: 12px; border-radius: 6px; border: 1px solid var(--soft); overflow: hidden; display: flex; margin: 8px 0; }
+.track .sure { background: var(--ink); }
+.track .maybe { background: var(--hatch); }
+.score p { margin: 0; color: var(--soft); }
+.none { background: var(--hatch); padding: 6px; border-radius: 8px; }
+.none div { background: var(--sheet); border-radius: 4px; padding: 12px; }
+
+.warn { background: var(--red-bg); color: var(--ink); border-radius: 8px; padding: 12px; margin: 0 0 16px; }
+.warn h2 { color: var(--red); }
+.warn p, .warn ul { margin: 6px 0 0; }
+.ask { display: grid; gap: 6px; justify-items: start; margin: 0 0 18px; }
+.ask p { margin: 0; color: var(--soft); font-size: 13px; }
+
+.cat { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 0 0 12px; }
+.cat > .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.chip { flex: none; font-size: 12px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.chip.verified { background: var(--ink); color: var(--bg); }
+.chip.uncertain { background: var(--ochre-bg); color: var(--ochre); border: 1px dashed var(--ochre); }
+.plain { margin: 8px 0 0; }
+.item + .item { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
+blockquote { margin: 10px 0 8px; padding: 10px 12px; background: var(--bg); border-radius: 6px; font: 14px/1.55 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.why { margin: 0 0 8px; color: var(--ochre); font-size: 13px; }
+.item .foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--soft); }
+.item button { padding: 3px 10px; font-size: 13px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--teal); }
+ul { margin: 6px 0 0; padding-left: 18px; }
+li + li { margin-top: 4px; }
+.after h2 { margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) { .track .sure, .track .maybe { transition: width .3s; } }

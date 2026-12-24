@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Koşul Pusulası</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <strong>Koşul Pusulası</strong>
+    <span class="bar">
+      <button id="refresh" class="quiet">Yenile</button>
+      <button id="open-settings" class="quiet" aria-expanded="false" aria-controls="settings">Ayarlar</button>
+    </span>
+  </header>
+  <p id="disclaimer" data-cy="disclaimer"><b>Hukuki tavsiye değildir.</b> Bir ön okuma yardımcısıdır. Karar vermeden önce metnin kendisini okuyun.</p>
+
+  <form id="settings" hidden>
+    <h2>Yapay zekâ bağlantısı</h2>
+    <p>Kendi anahtarınızı kullanın. OpenAI uyumlu her servis çalışır.</p>
+    <label>API adresi <input id="baseURL" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" required></label>
+    <label>Model <input id="model" autocomplete="off" required></label>
+    <label>API anahtarı <input id="apiKey" type="password" autocomplete="off"></label>
+    <label class="check"><input id="remember" type="checkbox"> Anahtarı bu bilgisayarda sakla. İşaretlemezseniz tarayıcı kapanınca silinir.</label>
+    <p id="settings-error" class="error" role="alert"></p>
+    <span class="bar"><button type="submit" class="main">Kaydet</button> <button type="button" id="forget" class="quiet">Anahtarı sil</button></span>
+  </form>
+
+  <main id="main" aria-live="polite"></main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
