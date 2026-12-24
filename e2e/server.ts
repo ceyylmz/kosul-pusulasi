@@ -1,7 +1,7 @@
 /** Test sunucusu: kurgusal siteler, sahte LLM ve Cypress düzeneği. Uzantıya dahil değildir. */
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
-import { extname, normalize } from 'node:path';
+import { posix } from 'node:path';
 import { reply } from './fake-llm.ts';
 
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
@@ -31,10 +31,10 @@ export function start(port = 4173, delay = 700) {
           .replace('<script type="module" src="panel.js">', '<script src="/harness/shim.js"></script><script type="module" src="/dist/panel.js">');
         return send(200, 'text/html', html);
       }
-      const path = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
+      const path = posix.normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
       if (!/^\/(?:sites|harness|dist)\//.test(path)) return send(404, 'text/plain', 'yok');
       const file = path.startsWith('/dist/') ? `.${path}` : `./e2e${path}`;
-      const type = TYPES[extname(file)] ?? 'text/plain';
+      const type = TYPES[posix.extname(file)] ?? 'text/plain';
       if (type === 'image/png') return send(200, type, readFileSync(file));
       let text = readFileSync(file, 'utf8');
       if (type === 'text/html' && url.searchParams.has('harness')) text += '<script src="/harness/page-shim.js"></script><script src="/dist/content.js"></script>';
