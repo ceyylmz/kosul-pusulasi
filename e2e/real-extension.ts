@@ -14,7 +14,7 @@ import { requests, start } from './server.ts';
 const record = process.argv.includes('--record');
 const CHROME = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const DISPLAY = ':97', PORT = 9333, SITE = 'http://127.0.0.1:4173/sites';
-const env = { ...process.env, DISPLAY };
+const env = { ...process.env, DISPLAY, LANGUAGE: 'tr', LANG: 'tr_TR.UTF-8' };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Kayıtta izleyici için bekler, sınamada beklemez. */
 const beat = (ms: number) => sleep(record ? ms : 100);

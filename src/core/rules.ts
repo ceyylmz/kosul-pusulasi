@@ -1,5 +1,5 @@
 import type { Block, CategoryId } from './types.ts';
-import { sentences } from './normalize.ts';
+import { foldTr, sentences } from './normalize.ts';
 
 /**
  * Yerel kural katmanı: model olmadan, cihazda çalışır.
@@ -65,10 +65,11 @@ export function runRules(blocks: Block[]): RuleHit[] {
   for (const b of blocks) {
     for (const s of sentences(b.text)) {
       if (isHeading(s.text)) continue;
+      const t = foldTr(s.text);
       const seen = new Set<CategoryId>();
       for (const r of RULES) {
         if (seen.has(r.cat)) continue;
-        if (r.all.every((x) => x.test(s.text)) && !r.none?.some((x) => x.test(s.text))) {
+        if (r.all.every((x) => x.test(t)) && !r.none?.some((x) => x.test(t))) {
           seen.add(r.cat);
           hits.push({ category: r.cat, blockId: b.id, start: s.start, end: s.end, quote: s.text, trusted: !!r.trusted });
         }

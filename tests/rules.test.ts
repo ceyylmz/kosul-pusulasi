@@ -9,6 +9,7 @@ describe('Türkçe kurallar', () => {
   it.each([
     ['İptal etmezseniz aboneliğiniz otomatik olarak yenilenir.', 'auto_renewal'],
     ['Başlamış bir dönem için ödenen ücret iade edilmez.', 'no_refund'],
+    ['İade edilmez: başlamış dönemin ücreti sizde kalmaz.', 'no_refund'],
     ['Şirket abonelik ücretini önceden bildirerek değiştirebilir.', 'price_change'],
     ['Şirket bu koşulları dilediği zaman değiştirebilir.', 'unilateral_change'],
     ['Uyuşmazlıklar İstanbul Tahkim Merkezi nezdinde çözülür.', 'arbitration'],

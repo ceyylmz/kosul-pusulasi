@@ -26,6 +26,9 @@ export function normalize(input: string): { text: string; map: number[] } {
   return { text, map };
 }
 
+/** "İade" ile /iade/i eşleşsin diye: JS'in harf duyarsız eşlemesi Türkçe İ'yi tanımaz. Uzunluk değişmez. */
+export const foldTr = (s: string) => s.replaceAll('İ', 'i');
+
 export const stripInvisible = (s: string) => normalize(s).text;
 
 /** Blok metnini cümlelere böler; konumlar blok içindedir. */

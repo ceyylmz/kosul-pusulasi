@@ -10,6 +10,8 @@ function connect() {
   cy.get('#baseURL').type('http://127.0.0.1:4173/v1');
   cy.get('#model').type('sahte-llm-test-verisi');
   cy.get('#settings').submit();
+  // Ayar kaydedilince panel yeniden çizilir; eski düğmeye basma.
+  cy.get('[data-cy=llm] + p').should('contain', '127.0.0.1');
 }
 
 describe('Koşul Pusulası', () => {

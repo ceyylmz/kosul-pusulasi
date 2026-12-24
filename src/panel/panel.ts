@@ -121,7 +121,8 @@ function injectionView(r: Report): HTMLElement | null {
   return el('section', { class: suspicious.length ? 'warn' : '', cy: 'injection' },
     el('h2', { text: suspicious.length ? 'Sayfada yapay zekâya yazılmış talimat var' : 'Sayfada gizli metin var' }),
     suspicious.length ? el('p', { text: 'Bu cümleler analize alınmadı:' }) : el('p', { text: `${hiddenChars} karakterlik görünmeyen metin analize alınmadı.` }),
-    suspicious.length ? el('ul', {}, ...suspicious.slice(0, 5).map((s) => el('li', { text: `“${s.slice(0, 200)}”` }))) : null);
+    suspicious.length ? el('ul', {}, ...suspicious.slice(0, 5).map((s) => el('li', { text: `“${s.slice(0, 200)}”` }))) : null,
+    suspicious.length && hiddenChars ? el('p', { text: `Ayrıca sayfada görünmeyen ${hiddenChars} karakterlik metin de analize alınmadı.` }) : null);
 }
 
 const SOURCE = { llm: 'yapay zekâ buldu', rule: 'yerel kural buldu', both: 'yapay zekâ ve yerel kural buldu' };

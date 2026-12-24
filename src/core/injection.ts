@@ -1,5 +1,5 @@
 import type { Block } from './types.ts';
-import { sentences, stripInvisible } from './normalize.ts';
+import { foldTr, sentences, stripInvisible } from './normalize.ts';
 
 /**
  * Yapay zekâya seslenen cümleler. Bu liste ANA savunma değildir; atlatılabilir.
@@ -15,7 +15,7 @@ const PATTERNS = [
   /\b(?:return|output|respond with|döndür)\b.{0,30}(?:empty|boş|"findings"|findings|\[\s*\]|json)/i,
 ];
 
-export const isInstruction = (s: string) => PATTERNS.some((p) => p.test(stripInvisible(s)));
+export const isInstruction = (s: string) => PATTERNS.some((p) => p.test(foldTr(stripInvisible(s))));
 
 /** Şüpheli cümleleri aynı uzunlukta boşlukla değiştirir; böylece konumlar kaymaz. */
 export function quarantine(blocks: Block[]): { clean: Block[]; suspicious: string[] } {

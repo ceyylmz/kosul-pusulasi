@@ -1,4 +1,5 @@
 import type { DocType } from './types.ts';
+import { foldTr } from './normalize.ts';
 
 const KIND: [DocType, RegExp][] = [
   ['privacy', /privacy|gizlilik|kvkk|aydınlatma|aydinlatma|cookie[- ]?polic|çerez/i],
@@ -13,9 +14,9 @@ export function detect(p: { url: string; title: string; heading: string; text: s
   let path = '';
   try { const u = new URL(p.url); path = decodeURIComponent(u.pathname); } catch { /* geçersiz adres */ }
   for (const [kind, re] of KIND) {
-    const hits = [path, p.title, p.heading].filter((s) => re.test(s)).length;
+    const hits = [path, p.title, p.heading].filter((s) => re.test(foldTr(s))).length;
     const words = p.text.length / 6 || 1;
-    const density = (p.text.match(BODY) ?? []).length / words;
+    const density = (foldTr(p.text).match(BODY) ?? []).length / words;
     // En az bir başlık/adres sinyali VE uzun, hukuki kelime yoğunluğu olan bir gövde gerekir.
     if (hits >= 1 && p.text.length > 600 && (density > 0.008 || hits >= 2)) return kind;
   }

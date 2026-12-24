@@ -1,0 +1,25 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run eval:fetch && npm run eval
+      - name: Cypress demosunu kaydet
+        run: npm run demo -- --browser chrome
+      - name: Video 90 saniyeyi aşmasın
+        run: |
+          sudo apt-get install -y -qq ffmpeg
+          s=$(ffprobe -v error -show_entries format=duration -of csv=p=0 cypress/videos/demo.cy.ts.mp4)
+          echo "Süre: $s sn"; awk "BEGIN{exit !($s<=90)}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cypress-demo, path: cypress/videos }

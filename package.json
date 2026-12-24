@@ -1,26 +1,21 @@
 {
   "name": "kosul-pusulasi",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Kullanım koşulları için alıntı doğrulamalı risk raporu (Chrome uzantısı)",
-  "main": "index.js",
   "scripts": {
     "test": "vitest run",
     "eval": "node eval/run.ts",
     "eval:fetch": "node eval/fetch.ts",
-    "typecheck": "tsc -p .",
+    "typecheck": "tsc -p . && tsc -p cypress",
     "build": "node scripts/build.ts",
-    "test:extension": "node e2e/real-extension.ts"
+    "test:extension": "node e2e/real-extension.ts",
+    "demo": "node e2e/run-cypress.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
     "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.12",
-    "ajv": "^8.20.0",
     "cypress": "^16.7.0",
     "esbuild": "^0.28.2",
-    "jsdom": "^31.3.0",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
@@ -28,7 +23,11 @@
   "dependencies": {
     "@page-agent/core": "^1.12.4",
     "@page-agent/page-controller": "^1.12.4",
-    "page-agent": "^1.12.4"
+    "zod": "^4.6.7"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "private": true
 }

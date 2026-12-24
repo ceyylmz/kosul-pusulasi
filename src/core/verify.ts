@@ -1,7 +1,7 @@
 import type { Block, Finding, Rejected } from './types.ts';
 import type { LlmOutput } from './schema.ts';
 import { byId } from './taxonomy.ts';
-import { normalize } from './normalize.ts';
+import { foldTr, normalize } from './normalize.ts';
 import { isInstruction } from './injection.ts';
 
 export const MIN_QUOTE = 25;
@@ -33,7 +33,7 @@ export function locate(quote: string, blocks: Block[]): { block: Block; start: n
 
 /** Model açıklamasındaki kabul edilemez içerik. null: sorun yok. */
 export function explanationProblem(text: string, quote: string): string | null {
-  const t = text.trim();
+  const t = foldTr(text.trim());
   if (t.length < 10 || t.length > 300) return 'uzunluk sınırı dışında';
   if (/[<>]|https?:|www\.|\]\(/i.test(t)) return 'bağlantı veya HTML içeriyor';
   if (/risk (?:yok|içermez|taşımaz)|risksiz|güvenli(?:dir)?(?![ğk])\b|endişe|merak etmeyin|sorun yok|tamamen (?:standart|normal)/i.test(t)) return 'alıntının söylemediği bir güvence veriyor';
@@ -66,8 +66,8 @@ export function verifyLlm(out: LlmOutput, blocks: Block[]): { findings: Finding[
     const cat = byId(f.category);
     const reasons: string[] = [];
     if (f.uncertainty !== 'none') reasons.push(REASON[f.uncertainty]!);
-    if (!cat.anchors.test(quote)) reasons.push(`Alıntıda “${cat.label}” başlığını destekleyen bir ifade bulunamadı.`);
-    if (NEGATED[f.category]?.test(quote)) reasons.push('Alıntı bu riski kısmen veya tamamen reddediyor olabilir.');
+    if (!cat.anchors.test(foldTr(quote))) reasons.push(`Alıntıda “${cat.label}” başlığını destekleyen bir ifade bulunamadı.`);
+    if (NEGATED[f.category]?.test(foldTr(quote))) reasons.push('Alıntı bu riski kısmen veya tamamen reddediyor olabilir.');
 
     if (findings.some((x) => x.category === f.category && x.blockId === at.block.id && x.start < at.end && at.start < x.end)) continue;
 
