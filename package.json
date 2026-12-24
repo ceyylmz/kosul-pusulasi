@@ -4,13 +4,17 @@
   "description": "Kullanım koşulları için alıntı doğrulamalı risk raporu (Chrome uzantısı)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "eval": "node eval/run.ts",
+    "eval:fetch": "node eval/fetch.ts",
+    "typecheck": "tsc -p ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
     "ajv": "^8.20.0",
     "cypress": "^16.7.0",
     "esbuild": "^0.28.2",

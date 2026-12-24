@@ -1,0 +1,170 @@
+# Altın etiketler. Biçim: kategori | paragrafı tek başına belirleyen kısa ifade
+# Başında "?" olanlar isteğe bağlıdır: bulunursa yanlış alarm, bulunmazsa kaçırma sayılmaz.
+#   (bağlayıcı olmayan özetler, içindekiler satırları, sınırda kalan maddeler)
+
+[netflix-tos]
+auto_renewal | subscription will continue until terminated
+? auto_renewal | authorize us to continue to charge
+no_refund | payments are non-refundable
+price_change | We may change our subscription plans and the price
+unilateral_change | change these Terms of Use (i)
+termination | We may terminate or restrict your use of our service
+termination | we may suspend your access to the service until
+termination | We can terminate your account or place your account on hold
+termination | put your account on hold in the event
+termination | suspend or terminate access to any Interactive Feature
+? tracking_ads | when you may see advertisements
+
+[signal-tos]
+liability_limit | OUR AGGREGATE LIABILITY
+? liability_limit | YOU RELEASE US, AFFILIATES
+termination | suspend, or terminate your access to or use of our Services
+? termination | If we disable your account
+? termination | We may discontinue some or all
+unilateral_change | Signal may update the Terms
+data_sharing | transfer of your encrypted information
+
+[bluesky-tos]
+arbitration | contain an agreement to resolve most disputes
+arbitration | through final and binding arbitration by AAA
+arbitration | ONLY IN YOUR OR ITS INDIVIDUAL CAPACITY
+? arbitration | have to go to private arbitration
+? arbitration | elect to consolidate multiple arbitrations
+? arbitration | before initiating a lawsuit or arbitration
+content_license | you grant us a limited, worldwide
+? content_license | Use your Content to develop, operate
+? content_license | Reproduce, modify, adapt
+? content_license | Allow trusted partners
+? data_sharing | Allow trusted partners
+? content_license | We use your Content only to
+termination | suspend, restrict, or terminate your Account
+? termination | We might suspend or disable your account
+? termination | Remove, block, or modify your Content
+indemnity | indemnify, defend, and hold harmless
+? indemnity | you might have to pay for
+? indemnity | subject to indemnification by you
+liability_limit | affiliates will not be liable for
+liability_limit | total cumulative liability
+liability_limit | liable for any loss, theft or fraudulent use
+liability_limit | not liable for any content, functionality, or harm
+liability_limit | not responsible or liable for any Content
+liability_limit | All third-party claims are expressly excluded
+? liability_limit | responsibility is limited to $100
+? liability_limit | We aren't responsible if something goes wrong
+? liability_limit | We're not responsible for what happens there
+? liability_limit | ACCEPT NO RESPONSIBILITY
+? liability_limit | Indirect, special, incidental
+? liability_limit | not responsible for Content you’ve shared
+? liability_limit | not responsible for the content or practices
+unilateral_change | We may update these Terms periodically
+unilateral_change | By continuing to use Bluesky Social after any update
+
+[pinterest-tos]
+tracking_ads | based on your onsite and offsite activity
+? tracking_ads | show you content and ads on and off
+content_license | non-exclusive, royalty-free, transferable
+content_license | We and our users may retain and continue to use
+? content_license | you give us permission to use it
+termination | suspend or terminate accounts of users
+termination | We may terminate or suspend your right
+termination | right to use Pinterest will terminate immediately
+? termination | right to refuse service to anyone
+? termination | previously disabled your account
+? termination | we can take action against the User Content
+liability_limit | we have no liability arising from
+liability_limit | assumes no liability for any User Content
+liability_limit | We will have no liability for any change
+liability_limit | we shall not be liable for any indirect
+liability_limit | our aggregate liability for all claims
+liability_limit | liability will be limited to foreseeable
+? liability_limit | not responsible or liable to any third party
+? liability_limit | not liable for various losses
+? liability_limit | not responsible for any content you view
+indemnity | agree to indemnify and hold harmless Pinterest
+? indemnity | financially responsible
+arbitration | binding, individual arbitration administered
+arbitration | each waive the right to a jury trial
+? arbitration | will be consolidated into one arbitration
+? arbitration | still compel individual arbitration
+? arbitration | opt out of this Section 11
+? arbitration | Most disputes must be raised informally
+? arbitration | arbitrator decides all issues
+? arbitration | Before starting arbitration or filing
+unilateral_change | We may revise, add, or remove
+? unilateral_change | making a material change to the Terms
+
+[github-tos]
+content_license | You grant GitHub and our Affiliates the right to store
+content_license | nonexclusive, worldwide license
+content_license | royalty-free, fully paid-up
+content_license | you grant GitHub the rights we need
+content_license | You also grant GitHub and its Affiliates a license
+content_license | You grant us and other Users the licenses
+? content_license | ask you to grant us some rights
+? content_license | you allow us certain rights to it
+ai_training | You grant GitHub and our Affiliates the right to store
+ai_training | You also grant GitHub and its Affiliates a license
+ai_training | we may use that Input to provide, develop, train
+? ai_training | how your data may be used for development
+? ai_training | GitHub's Affiliates may use your Inputs
+? ai_training | you hereby waive any and all policies
+data_sharing | to disclose the contents of your private repositories
+? data_sharing | GitHub's Affiliates may use your Inputs
+price_change | prices are subject to change
+? price_change | well in advance if those prices change
+? price_change | such as price increases
+no_refund | basis respectively and is non-refundable
+no_refund | Amounts payable under this Agreement are non-refundable
+termination | We will terminate the Accounts of
+termination | temporary or permanent suspension of your Account
+termination | If we learn of any User under the age of 13
+termination | right to suspend or terminate your access
+? termination | right to remove content or close Accounts
+? termination | terminate the applicable order form
+? termination | to modify or discontinue, temporarily
+liability_limit | cannot and will not be liable for any loss or damage
+liability_limit | we will not be liable to you or any third party
+liability_limit | Our liability is limited whether or not
+? liability_limit | We will not be liable for damages or losses
+? liability_limit | We are not responsible for any public display
+? liability_limit | agree to release GitHub from
+indemnity | You agree to indemnify us, defend us
+indemnity | Your indemnity obligations in Section Q
+unilateral_change | at our sole discretion, to amend these Terms
+unilateral_change | posting by GitHub of a revised version
+? unilateral_change | We may modify this agreement, but
+? unilateral_change | while we may modify this agreement at any time
+? unilateral_change | to modify or discontinue, temporarily
+? unilateral_change | may be changed at any time without notice
+
+[bluesky-privacy]
+unilateral_change | We may update this Privacy Notice from time to time
+unilateral_change | updates will be effective when we post
+data_sharing | third party service provider that handles payments
+data_sharing | our third-party service providers and vendors
+data_sharing | share Personal Data with our business partners
+data_sharing | access, preserve, and disclose any information
+data_sharing | parent or subsidiary companies
+data_sharing | legal advisors, bankers
+data_sharing | may be processed as part of such a transaction
+data_sharing | disclose all of these categories
+data_sharing | disclose the categories of Personal Data identified above
+data_sharing | disclose sensitive information for a business purpose
+data_sharing | Sharing information with third parties as needed
+? data_sharing | may allow third parties to collect or share
+? data_sharing | transfer, process, and store all personal information
+? data_sharing | link to or allow you to interface
+? data_sharing | our third-party providers may process for us
+? data_sharing | If we transfer personal information from the European
+? data_sharing | allow you to share personal information, messages
+? data_sharing | public by design
+tracking_ads | We and third parties that provide content
+tracking_ads | We use cookies and other Tracking Technologies
+tracking_ads | use third-party analytics providers
+tracking_ads | respond to or honor DNT signals
+tracking_ads | legitimate interests like direct marketing
+tracking_ads | personal information to provide you with marketing
+? tracking_ads | do not agree to our use of cookies
+? tracking_ads | we collect certain information automatically
+? tracking_ads | If you receive a marketing email
+? liability_limit | We are not responsible for the content, security

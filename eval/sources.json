@@ -1,0 +1,48 @@
+{
+  "repo": "OpenTermsArchive/contrib-versions",
+  "commit": "b020096974654d72b3e5bfe2233c0ad5a422d1a8",
+  "docs": [
+    {
+      "id": "netflix-tos",
+      "title": "Netflix Terms of Use",
+      "path": "Netflix/Terms of Service.md",
+      "docType": "subscription",
+      "sha256": "db58fbd075677bae306952fb588e2c7574ab4a3aa913c8a51316505ce2fcfaf0"
+    },
+    {
+      "id": "signal-tos",
+      "title": "Signal Terms of Service",
+      "path": "Signal/Terms of Service.md",
+      "docType": "terms",
+      "sha256": "7d679a259818ab7a5f6b21d273d9142f9493153a9dc8d8dc8729df41d7718a7a"
+    },
+    {
+      "id": "bluesky-tos",
+      "title": "Bluesky Terms of Service",
+      "path": "Bluesky/Terms of Service.md",
+      "docType": "terms",
+      "sha256": "52fbe3ae6835f0f3cc94c2b533cc60d002571a5bb97849b4bef38b35a80e8cae"
+    },
+    {
+      "id": "pinterest-tos",
+      "title": "Pinterest Terms of Service",
+      "path": "Pinterest/Terms of Service.md",
+      "docType": "terms",
+      "sha256": "267e5b0e1d76fa81ae8388c1779c05e495a69cd1615226005e34f1f26f1a5151"
+    },
+    {
+      "id": "github-tos",
+      "title": "GitHub Terms of Service",
+      "path": "GitHub/Terms of Service.md",
+      "docType": "terms",
+      "sha256": "14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f"
+    },
+    {
+      "id": "bluesky-privacy",
+      "title": "Bluesky Privacy Policy",
+      "path": "Bluesky/Privacy Policy.md",
+      "docType": "privacy",
+      "sha256": "315a30f6805d7b6ce18a35ab4b034061d70ddbd687b3ebdaaa97969e89dc004e"
+    }
+  ]
+}
