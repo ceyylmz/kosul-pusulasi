@@ -2,7 +2,7 @@ import type { Capture, Finding, Report, Score, Rejected } from './types.ts';
 import type { Llm } from './llm.ts';
 import { byId } from './taxonomy.ts';
 import { quarantine } from './injection.ts';
-import { runRules } from './rules.ts';
+import { runRules, TRUSTED_RULES } from './rules.ts';
 import { chunk, SYSTEM, userMessage } from './prompt.ts';
 import { parseOutput } from './schema.ts';
 import { verifyLlm } from './verify.ts';
@@ -79,7 +79,10 @@ export async function analyze(cap: Capture, opts: { llm?: Llm; onProgress?: (don
       findings.push({ ...h, explanation: byId(h.category).plain, status: 'uncertain', source: 'rule', reasons: ['Yerel kural buldu, model işaretlemedi.'] });
     }
   } else {
-    findings = ruleHits.map((h) => ({ ...h, explanation: byId(h.category).plain, status: 'verified', source: 'rule', reasons: [] }));
+    findings = ruleHits.map((h) => {
+      const ok = TRUSTED_RULES.has(h.category);
+      return { ...h, explanation: byId(h.category).plain, status: ok ? 'verified' : 'uncertain', source: 'rule', reasons: ok ? [] : ['Yalnızca kelime kalıbı eşleşti; cümlenin anlamı denetlenmedi.'] };
+    });
     limits.push('Yapay zekâ kullanılmadı. Yalnızca bilinen kelime kalıpları arandı; farklı yazılmış maddeler kaçabilir.');
   }
 
