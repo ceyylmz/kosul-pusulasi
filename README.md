@@ -163,7 +163,7 @@ TypeScript, Chrome Manifest V3 (yan panel), zod, page-agent (`@page-agent/core`,
 Gereksinimler: Node.js 22.18 veya üstü, Chrome 123 veya üstü.
 
 ```bash
-git clone <repo-adresi>
+git clone https://github.com/ceyylmz/kosul-pusulasi.git
 cd kosul-pusulasi
 npm ci
 npm run build
