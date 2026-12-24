@@ -6,7 +6,11 @@ Bir sitenin kullanım koşullarını, gizlilik politikasını veya abonelik şar
 
 ![Risk raporu, puan aralığı ve injection uyarısı](docs/ekran.png)
 
-Demo videosu: [docs/demo.mp4](docs/demo.mp4) (68 sn). Videodaki siteler kurgusaldır ve LLM yanıtları sabit test verisidir; uzantı, panel ve doğrulama kodu gerçektir.
+Demo videosu: [docs/demo-cypress.mp4](docs/demo-cypress.mp4) (33 sn, Cypress kaydı). Önce mutlu yolu, ardından sistemin belirsizliği ve elediği iddiayı gösterir.
+
+Ek video: [docs/demo.mp4](docs/demo.mp4) (68 sn, altyazılı). Aynı akışı gerçek uzantıda, Chromium'un yan panelinde gösterir.
+
+İki videoda da siteler kurgusaldır ve LLM yanıtları sabit test verisidir; panel ve doğrulama kodu gerçektir. Gerçek LLM sonuçları [Eval](#eval) bölümündedir.
 
 ## Durum: ne çalıştırıldı, ne çalıştırılmadı
 
@@ -15,9 +19,10 @@ Demo videosu: [docs/demo.mp4](docs/demo.mp4) (68 sn). Videodaki siteler kurgusal
 | Uzantı, gerçek Chromium ve gerçek yan panelde | Çalıştırıldı (`npm run test:extension`) |
 | Birim ve prompt injection testleri (39) | Geçti |
 | Eval, yerel kural katmanı, 8 gerçek metin | Çalıştırıldı: [eval/results-local.md](eval/results-local.md) |
-| Eval, gerçek bir LLM ile | **Çalıştırılmadı.** Geliştirme ortamında API anahtarı yoktu. Komut hazır: `npm run eval -- --llm` |
+| Eval, gerçek bir LLM ile (`gemini-3.5-flash-lite`), aynı 8 metin | Çalıştırıldı (24.12.2026): [eval/results-llm.md](eval/results-llm.md) |
 | Prompt injection, gerçek bir LLM ile | **Çalıştırılmadı.** Testler, saldırgana tamamen uyan sahte bir model kullanır |
-| Cypress videosu | **Henüz kaydedilmedi.** Cypress programı geliştirme ortamında indirilemedi. Senaryo ve GitHub Actions işi hazır. `docs/demo.mp4` Cypress ile değil, `e2e/real-extension.ts` ile kaydedildi |
+| Cypress demosu, 2 senaryo | Geçti ve kaydedildi (Cypress 16.7, Chrome 159, Windows) |
+| GitHub Actions işi | Repo GitHub'a yüklenince ilk kez çalışacak |
 
 ## Özellikler
 
@@ -106,7 +111,26 @@ page-agent'ın demo LLM adresi ayarlarda reddedilir.
 
 ## Eval
 
-8 gerçek metin, 108 zorunlu etiket. Birim: (risk türü, paragraf). Yakalanan, kaçırılan ve yanlış alarm veren maddelerin tam listesi: [eval/results-local.md](eval/results-local.md).
+8 gerçek metin, 108 zorunlu etiket. Yakalanan, kaçırılan ve yanlış alarm veren maddelerin tam listesi: [LLM](eval/results-llm.md), [yerel kurallar](eval/results-local.md).
+
+### Gerçek LLM ile (`gemini-3.5-flash-lite` + doğrulama + yerel kurallar)
+
+| Ölçüm | Yakalanan | Kaçırılan | Yanlış alarm | Kesinlik | Duyarlılık |
+|---|--:|--:|--:|--:|--:|
+| Belge düzeyi: risk türü metinde var mı? | 42 | 2 | 1 | %98 | %95 |
+| Paragraf düzeyi: tüm bulgular | 59 | 49 | 4 | %94 | %55 |
+| Paragraf düzeyi: yalnız “doğrulandı” etiketliler | 48 | 60 | 1 | %98 | %44 |
+
+- **Güçlü yanı:** Hangi risklerin bulunduğunu söylemekte iyi. “Doğrulandı” etiketli bulgularda 48 doğru, 1 yanlış alarm var (sınırda sayılan isteğe bağlı maddeler hariç).
+- **Zayıf yanı:** Aynı risk metinde birkaç kez geçiyorsa çoğunlukla bir iki örneğini gösteriyor. Sorumluluk sınırında 21 paragrafın 6'sını, içerik lisansında 12 paragrafın 4'ünü buldu. Kullanıcı riski görür, bütün geçtiği yerleri görmez.
+- **Kaçırılan örnek:** Substack'in destek sohbetlerini üçüncü taraf bir sağlayıcıya vermesi. Bunu yerel kurallar da kaçırdı.
+- **Yanlış alarm örneği:** Netflix'in *kullanıcıya* koyduğu “içeriğimizle yapay zekâ eğitme” yasağı, Netflix'in kullanıcı verisiyle eğitim yapması sanıldı.
+- **Doğrulama işe yaradı:** Dört metinde birer model çıktısı denetimden geçemedi.
+- Tek koşudur; model aynı metne her seferinde aynı yanıtı vermeyebilir. İstem bu sonuçlara göre değiştirilmedi.
+
+### Yalnız yerel kurallarla (anahtarsız mod)
+
+Birim: (risk türü, paragraf).
 
 | Yerel kural katmanı | Yakalanan | Kaçırılan | Yanlış alarm | Kesinlik | Duyarlılık |
 |---|--:|--:|--:|--:|--:|
@@ -126,7 +150,7 @@ Eval'in sınırları:
 - Etiketleri tek etiketleyici (projeyi yazan yapay zekâ) koydu; ikinci bir insan denetlemedi. [eval/gold.txt](eval/gold.txt) düz metindir, düzeltilebilir.
 - Bütün gerçek metinler İngilizce. Türkçe kurallar yalnızca birim testlerinde sınandı.
 - Görülmemiş küme küçük: 2 metin, 22 etiket.
-- LLM katmanı ölçülmedi.
+- LLM katmanı tek bir modelle ve tek koşuyla ölçüldü.
 
 Metinler [Open Terms Archive](https://github.com/OpenTermsArchive/contrib-versions) deposunun sabit bir commit'inden indirilir ve SHA-256 ile denetlenir. Repoda yalnızca kısa alıntılar vardır.
 

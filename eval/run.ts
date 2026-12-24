@@ -11,7 +11,25 @@ import { loadCapture, loadGold, sources } from './load.ts';
 
 const useLlm = process.argv.includes('--llm');
 const { LLM_BASE_URL = '', LLM_MODEL = '', LLM_API_KEY = '' } = process.env;
-const llm = useLlm ? openAiCompatible({ baseURL: LLM_BASE_URL, model: LLM_MODEL, apiKey: LLM_API_KEY }) : undefined;
+
+/** Her isteğin durumunu ekrana yazar; beklerken neyin beklendiği görünsün. Anahtarı yazmaz. */
+let count = 0;
+const logged: typeof fetch = async (url, init) => {
+  const n = ++count, t = Date.now();
+  const sec = () => `${Math.round((Date.now() - t) / 1000)} sn`;
+  const tick = setInterval(() => console.error(`  istek ${n}: yanıt bekleniyor, ${sec()}`), 15_000);
+  try {
+    const res = await fetch(url, init);
+    console.error(`  istek ${n}: HTTP ${res.status}, ${sec()}`);
+    if (!res.ok) console.error(`    ${(await res.clone().text()).replace(/\s+/g, ' ').slice(0, 400)}`);
+    if (res.status === 429 || res.status === 503) console.error('    Sınır veya yoğunluk: bekleyip yeniden denenecek (5, 20, 45 sn).');
+    return res;
+  } catch (e) {
+    console.error(`  istek ${n}: ${e instanceof Error && e.name === 'TimeoutError' ? '120 saniyede yanıt gelmedi' : e}`);
+    throw e;
+  } finally { clearInterval(tick); }
+};
+const llm = useLlm ? openAiCompatible({ baseURL: LLM_BASE_URL, model: LLM_MODEL, apiKey: LLM_API_KEY }, logged) : undefined;
 
 type Tally = { tp: number; fp: number; fn: number };
 const zero = (): Tally => ({ tp: 0, fp: 0, fn: 0 });
