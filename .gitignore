@@ -1,0 +1,8 @@
+node_modules/
+dist/
+eval/texts/
+cypress/videos/
+cypress/screenshots/
+*.zip
+.env
+.env.*
